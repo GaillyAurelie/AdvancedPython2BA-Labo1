@@ -24,7 +24,7 @@ def roots(a, b, c):
 	
 	elif discriminant == 0:
 		root = -b/(2*a)
-		return (root)
+		return (root,)
 	
 	else : 
 		sqrt_d = math.sqrt(discriminant)
@@ -32,6 +32,7 @@ def roots(a, b, c):
 		root2 = (-b + sqrt_d) / (2*a)
 		return (root1, root2)
  
+from scipy.integrate import quad
 
 def integrate(function, lower, upper):
 	"""Approximates the integral of a fonction between two bounds
@@ -46,7 +47,10 @@ def integrate(function, lower, upper):
 		you'll probably need the 'eval' function to evaluate the function
 		to integrate given as a string.
 	"""
-	pass
+	def f(x):
+		return eval(function)
+	result, _ = quad(f, lower, upper)
+	return result
 
 if __name__ == '__main__':
 	print(fact(5))
