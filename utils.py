@@ -1,11 +1,14 @@
 def fact(n):
-	"""Computes the factorial of a natural number.
-	
-	Pre: -
-	Post: Returns the factorial of 'n'.
-	Throws: ValueError if n < 0
-	"""
-	pass
+	if n == 0 :
+		return 1
+	elif n < 0 :
+		return None
+	elif n > 0 :
+		for x in range(1, n):
+			n *= x
+		return n
+
+import math
 
 def roots(a, b, c):
 	"""Computes the roots of the ax^2 + bx + x = 0 polynomial.
@@ -14,7 +17,21 @@ def roots(a, b, c):
 	Post: Returns a tuple with zero, one or two elements corresponding
 		to the roots of the ax^2 + bx + c polynomial.
 	"""
-	pass
+	discriminant = b**2 - 4*a*c
+
+	if discriminant < 0 :
+		return ()
+	
+	elif discriminant == 0:
+		root = -b/(2*a)
+		return (root)
+	
+	else : 
+		sqrt_d = math.sqrt(discriminant)
+		root1 = (-b - sqrt_d) / (2*a)
+		root2 = (-b + sqrt_d) / (2*a)
+		return (root1, root2)
+ 
 
 def integrate(function, lower, upper):
 	"""Approximates the integral of a fonction between two bounds
